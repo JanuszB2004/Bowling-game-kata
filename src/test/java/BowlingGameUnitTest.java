@@ -29,4 +29,32 @@ class BowlingGameUnitTest {
 
         assertEquals(70, game.score());
     }
+
+    @Test
+    void strikeGame(){ // Obsługa strike
+        game.roll(10);
+        game.roll(2);
+        game.roll(4);
+
+        assertEquals(22, game.score());
+    }
+
+    @Test
+    void spareGame(){ // Obsługa spare
+        game.roll(5);
+        game.roll(5);
+        game.roll(2);
+        game.roll(4);
+
+        assertEquals(18, game.score());
+    }
+
+    @Test
+    void perfectGame() {
+        for (int i = 0; i < 12; i++) {
+            game.roll(10);
+        }
+
+        assertEquals(300, game.score());
+    }
 }

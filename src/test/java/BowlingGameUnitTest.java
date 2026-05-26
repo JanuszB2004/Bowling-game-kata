@@ -11,4 +11,22 @@ class BowlingGameUnitTest {
     void setUp() { // Tworzenie nowej gry przed każdym z testów
         game = new Game();
     }
+
+    @Test
+    void gutterGame(){ // Wszystkie rzuty trafiły do rynny
+        for (int i = 0; i < 20; i ++){
+            game.roll(0);
+        }
+        assertEquals(0, game.score());
+    }
+
+    @Test
+    void openGame(){ // Suma punktów w jednej rundzie jest mniejsza od 10 (Nie występuje Spare i Strike)
+        for (int i = 0; i < 10; i++) {
+            game.roll(3);
+            game.roll(4);
+        }
+
+        assertEquals(70, game.score());
+    }
 }
